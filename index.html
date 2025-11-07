@@ -112,11 +112,15 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 
 <meta property="og:title" content="Left Parties and Women’s Political Representation: A Specification-Sensitivity Analysis with sensiverse – Left-Wing Parliaments and Women’s Political Representation">
 <meta property="og:description" content="">
-<meta property="og:image" content="index_files/figure-html/signshares-1.png">
+<meta property="og:image" content="https://MGanslmeier.github.io/sensiverse-tutorial/index_files/figure-html/signshares-1.png">
 <meta property="og:site_name" content="Left-Wing Parliaments and  Women’s Political Representation">
+<meta property="og:image:height" content="960">
+<meta property="og:image:width" content="1344">
 <meta name="twitter:title" content="Left Parties and Women’s Political Representation: A Specification-Sensitivity Analysis with sensiverse – Left-Wing Parliaments and Women’s Political Representation">
 <meta name="twitter:description" content="">
-<meta name="twitter:image" content="index_files/figure-html/signshares-1.png">
+<meta name="twitter:image" content="https://MGanslmeier.github.io/sensiverse-tutorial/index_files/figure-html/signshares-1.png">
+<meta name="twitter:image-height" content="960">
+<meta name="twitter:image-width" content="1344">
 <meta name="twitter:card" content="summary_large_image">
 </head>
 
@@ -204,75 +208,17 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <div class="cell">
 <details open="" class="code-fold">
 <summary>Code</summary>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="co"># If needed:</span></span>
-<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a>remotes<span class="sc">::</span><span class="fu">install_github</span>(<span class="st">"mganslmeier/sensiverse"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-</details>
-<div class="cell-output cell-output-stdout">
-<pre><code>stringi      (1.8.3      -&gt; 1.8.7     ) [CRAN]
-magrittr     (2.0.3      -&gt; 2.0.4     ) [CRAN]
-stringr      (1.5.1      -&gt; 1.6.0     ) [CRAN]
-Rcpp         (1.0.12     -&gt; 1.1.0     ) [CRAN]
-parallelly   (1.37.1     -&gt; 1.45.1    ) [CRAN]
-listenv      (0.9.1      -&gt; 0.10.0    ) [CRAN]
-farver       (2.1.1      -&gt; 2.1.2     ) [CRAN]
-digest       (0.6.35     -&gt; 0.6.37    ) [CRAN]
-globals      (0.16.3     -&gt; 0.18.0    ) [CRAN]
-future       (1.33.2     -&gt; 1.67.0    ) [CRAN]
-progressr    (0.14.0     -&gt; 0.18.0    ) [CRAN]
-future.apply (1.11.2     -&gt; 1.20.0    ) [CRAN]
-scales       (1.3.0      -&gt; 1.4.0     ) [CRAN]
-gtable       (0.3.4      -&gt; 0.3.6     ) [CRAN]
-lava         (1.8.0      -&gt; 1.8.2     ) [CRAN]
-ggplot2      (3.5.0      -&gt; 4.0.0     ) [CRAN]
-data.table   (1.15.4     -&gt; 1.17.8    ) [CRAN]
-utf8         (1.2.4      -&gt; 1.2.6     ) [CRAN]
-prodlim      (2023.08.28 -&gt; 2025.04.28) [CRAN]
-R6           (2.5.1      -&gt; 2.6.1     ) [CRAN]
-pillar       (1.9.0      -&gt; 1.11.1    ) [CRAN]
-cpp11        (0.4.7      -&gt; 0.5.2     ) [CRAN]
-tzdb         (0.4.0      -&gt; 0.5.0     ) [CRAN]
-withr        (3.0.0      -&gt; 3.0.2     ) [CRAN]
-timeDate     (4032.109   -&gt; 4051.111  ) [CRAN]
-tibble       (3.2.1      -&gt; 3.3.0     ) [CRAN]
-sparsevctrs  (0.3.3      -&gt; 0.3.4     ) [CRAN]
-purrr        (1.0.2      -&gt; 1.2.0     ) [CRAN]
-lubridate    (1.9.3      -&gt; 1.9.4     ) [CRAN]
-ipred        (0.9-14     -&gt; 0.9-15    ) [CRAN]
-hardhat      (1.3.1      -&gt; 1.4.2     ) [CRAN]
-gower        (1.0.1      -&gt; 1.0.2     ) [CRAN]
-generics     (0.1.3      -&gt; 0.1.4     ) [CRAN]
-clock        (0.7.0      -&gt; 0.7.3     ) [CRAN]
-zoo          (1.8-12     -&gt; 1.8-14    ) [CRAN]
-recipes      (1.0.10     -&gt; 1.3.1     ) [CRAN]
-pROC         (1.18.5     -&gt; 1.19.0.1  ) [CRAN]
-e1071        (1.7-14     -&gt; 1.7-16    ) [CRAN]
-sandwich     (3.1-0      -&gt; 3.1-1     ) [CRAN]
-pbapply      (1.7-2      -&gt; 1.7-4     ) [CRAN]
-caret        (6.0-94     -&gt; 7.0-1     ) [CRAN]
-
-The downloaded binary packages are in
-    /var/folders/tt/x2qfrcls0nx49fxzgc6zl4k80000gn/T//Rtmp3d0Bj9/downloaded_packages
-── R CMD build ─────────────────────────────────────────────────────────────────
-* checking for file ‘/private/var/folders/tt/x2qfrcls0nx49fxzgc6zl4k80000gn/T/Rtmp3d0Bj9/remotes813a4d10774/MGanslmeier-sensiverse-a75304e/DESCRIPTION’ ... OK
-* preparing ‘sensiverse’:
-* checking DESCRIPTION meta-information ... OK
-* checking for LF line-endings in source and make files and shell scripts
-* checking for empty or unneeded directories
-Omitted ‘LazyData’ from DESCRIPTION
-* building ‘sensiverse_0.0.1.tar.gz’</code></pre>
-</div>
-<details open="" class="code-fold">
-<summary>Code</summary>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(readxl)</span>
-<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(dplyr)</span>
-<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(ggplot2)</span>
-<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(stringr)</span>
-<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(tidyr)</span>
-<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(scales)</span>
-<span id="cb3-7"><a href="#cb3-7" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(reticulate)</span>
-<span id="cb3-8"><a href="#cb3-8" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(sensiverse)</span>
-<span id="cb3-9"><a href="#cb3-9" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb3-10"><a href="#cb3-10" aria-hidden="true" tabindex="-1"></a><span class="fu">theme_set</span>(<span class="fu">theme_minimal</span>(<span class="at">base_size =</span> <span class="dv">12</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a>remotes<span class="sc">::</span><span class="fu">install_github</span>(<span class="st">"mganslmeier/sensiverse"</span>)</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(readxl)</span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(dplyr)</span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(ggplot2)</span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(stringr)</span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(tidyr)</span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(scales)</span>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(reticulate)</span>
+<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(sensiverse)</span>
+<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a><span class="fu">theme_set</span>(<span class="fu">theme_minimal</span>(<span class="at">base_size =</span> <span class="dv">12</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 </div>
 <section id="research-question-design" class="level1" data-number="1">
@@ -318,36 +264,36 @@ Omitted ‘LazyData’ from DESCRIPTION
 <div class="cell">
 <details open="" class="code-fold">
 <summary>Code</summary>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="co"># ---- Load QoG Basic (Jan25) ------------------------------------</span></span>
-<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a>path_qog <span class="ot">&lt;-</span> <span class="st">"data/qog_bas_ts_jan25.dta"</span></span>
-<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a>qog <span class="ot">&lt;-</span> haven<span class="sc">::</span><span class="fu">read_dta</span>(path_qog)</span>
-<span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-5"><a href="#cb4-5" aria-hidden="true" tabindex="-1"></a><span class="co"># Helper: pick first present name among candidates (keeps script robust across QoG formats)</span></span>
-<span id="cb4-6"><a href="#cb4-6" aria-hidden="true" tabindex="-1"></a>find_col <span class="ot">&lt;-</span> <span class="cf">function</span>(df, cands, label) {</span>
-<span id="cb4-7"><a href="#cb4-7" aria-hidden="true" tabindex="-1"></a>  hit <span class="ot">&lt;-</span> <span class="fu">intersect</span>(cands, <span class="fu">names</span>(df))</span>
-<span id="cb4-8"><a href="#cb4-8" aria-hidden="true" tabindex="-1"></a>  <span class="cf">if</span> (<span class="sc">!</span><span class="fu">length</span>(hit)) <span class="fu">stop</span>(<span class="fu">sprintf</span>(<span class="st">"Missing variable: %s (looked for: %s)"</span>, label, <span class="fu">paste</span>(cands, <span class="at">collapse=</span><span class="st">", "</span>)))</span>
-<span id="cb4-9"><a href="#cb4-9" aria-hidden="true" tabindex="-1"></a>  hit[<span class="dv">1</span>]</span>
-<span id="cb4-10"><a href="#cb4-10" aria-hidden="true" tabindex="-1"></a>}</span>
-<span id="cb4-11"><a href="#cb4-11" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-12"><a href="#cb4-12" aria-hidden="true" tabindex="-1"></a><span class="co"># Core IDs (QoG typically uses cname for country names)</span></span>
-<span id="cb4-13"><a href="#cb4-13" aria-hidden="true" tabindex="-1"></a>country_col <span class="ot">&lt;-</span> <span class="fu">find_col</span>(qog, <span class="fu">c</span>(<span class="st">"cname"</span>,<span class="st">"country"</span>,<span class="st">"CNAME"</span>), <span class="st">"country"</span>)</span>
-<span id="cb4-14"><a href="#cb4-14" aria-hidden="true" tabindex="-1"></a>year_col    <span class="ot">&lt;-</span> <span class="fu">find_col</span>(qog, <span class="fu">c</span>(<span class="st">"year"</span>,<span class="st">"Year"</span>), <span class="st">"year"</span>)</span>
-<span id="cb4-15"><a href="#cb4-15" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-16"><a href="#cb4-16" aria-hidden="true" tabindex="-1"></a><span class="co"># Focus IV: Left strength = social democratic + left-socialist seat shares</span></span>
-<span id="cb4-17"><a href="#cb4-17" aria-hidden="true" tabindex="-1"></a>cpds_ls_col  <span class="ot">&lt;-</span> <span class="fu">find_col</span>(qog, <span class="fu">c</span>(<span class="st">"cpds_ls"</span>),  <span class="st">"CPDS social democratic seats"</span>)</span>
-<span id="cb4-18"><a href="#cb4-18" aria-hidden="true" tabindex="-1"></a>cpds_lls_col <span class="ot">&lt;-</span> <span class="fu">find_col</span>(qog, <span class="fu">c</span>(<span class="st">"cpds_lls"</span>), <span class="st">"CPDS left-socialist seats"</span>)</span>
-<span id="cb4-19"><a href="#cb4-19" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-20"><a href="#cb4-20" aria-hidden="true" tabindex="-1"></a><span class="co"># Outcomes (DVs)</span></span>
-<span id="cb4-21"><a href="#cb4-21" aria-hidden="true" tabindex="-1"></a>ipu_l_col     <span class="ot">&lt;-</span> <span class="fu">find_col</span>(qog, <span class="fu">c</span>(<span class="st">"ipu_l_sw"</span>),     <span class="st">"IPU women share lower/single house"</span>)</span>
-<span id="cb4-22"><a href="#cb4-22" aria-hidden="true" tabindex="-1"></a>wdi_wip_col   <span class="ot">&lt;-</span> <span class="fu">find_col</span>(qog, <span class="fu">c</span>(<span class="st">"wdi_wip"</span>),      <span class="st">"WDI women in parliament"</span>)</span>
-<span id="cb4-23"><a href="#cb4-23" aria-hidden="true" tabindex="-1"></a>vdem_gender_col <span class="ot">&lt;-</span> <span class="fu">find_col</span>(qog, <span class="fu">c</span>(<span class="st">"vdem_gender"</span>), <span class="st">"V-Dem women political empowerment"</span>)</span>
-<span id="cb4-24"><a href="#cb4-24" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-25"><a href="#cb4-25" aria-hidden="true" tabindex="-1"></a><span class="co"># Controls</span></span>
-<span id="cb4-26"><a href="#cb4-26" aria-hidden="true" tabindex="-1"></a>pwt_hci_col     <span class="ot">&lt;-</span> <span class="fu">find_col</span>(qog, <span class="fu">c</span>(<span class="st">"pwt_hci"</span>),        <span class="st">"Human capital index (PWT)"</span>)</span>
-<span id="cb4-27"><a href="#cb4-27" aria-hidden="true" tabindex="-1"></a>wdi_internet_col<span class="ot">&lt;-</span> <span class="fu">find_col</span>(qog, <span class="fu">c</span>(<span class="st">"wdi_internet"</span>),   <span class="st">"Internet users (% pop)"</span>)</span>
-<span id="cb4-28"><a href="#cb4-28" aria-hidden="true" tabindex="-1"></a>wdi_unemp_col   <span class="ot">&lt;-</span> <span class="fu">find_col</span>(qog, <span class="fu">c</span>(<span class="st">"wdi_unempilo"</span>),   <span class="st">"Unemployment (ILO modeled)"</span>)</span>
-<span id="cb4-29"><a href="#cb4-29" aria-hidden="true" tabindex="-1"></a>vdem_libdem_col <span class="ot">&lt;-</span> <span class="fu">find_col</span>(qog, <span class="fu">c</span>(<span class="st">"vdem_libdem"</span>),    <span class="st">"Liberal democracy index"</span>)</span>
-<span id="cb4-30"><a href="#cb4-30" aria-hidden="true" tabindex="-1"></a>iaep_es_col     <span class="ot">&lt;-</span> <span class="fu">find_col</span>(qog, <span class="fu">c</span>(<span class="st">"iaep_es"</span>),        <span class="st">"Electoral system (IAEP)"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="co"># ---- Load QoG Basic (Jan25) ------------------------------------</span></span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a>path_qog <span class="ot">&lt;-</span> <span class="st">"data/qog_bas_ts_jan25.dta"</span></span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a>qog <span class="ot">&lt;-</span> haven<span class="sc">::</span><span class="fu">read_dta</span>(path_qog)</span>
+<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a><span class="co"># Helper: pick first present name among candidates (keeps script robust across QoG formats)</span></span>
+<span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a>find_col <span class="ot">&lt;-</span> <span class="cf">function</span>(df, cands, label) {</span>
+<span id="cb2-7"><a href="#cb2-7" aria-hidden="true" tabindex="-1"></a>  hit <span class="ot">&lt;-</span> <span class="fu">intersect</span>(cands, <span class="fu">names</span>(df))</span>
+<span id="cb2-8"><a href="#cb2-8" aria-hidden="true" tabindex="-1"></a>  <span class="cf">if</span> (<span class="sc">!</span><span class="fu">length</span>(hit)) <span class="fu">stop</span>(<span class="fu">sprintf</span>(<span class="st">"Missing variable: %s (looked for: %s)"</span>, label, <span class="fu">paste</span>(cands, <span class="at">collapse=</span><span class="st">", "</span>)))</span>
+<span id="cb2-9"><a href="#cb2-9" aria-hidden="true" tabindex="-1"></a>  hit[<span class="dv">1</span>]</span>
+<span id="cb2-10"><a href="#cb2-10" aria-hidden="true" tabindex="-1"></a>}</span>
+<span id="cb2-11"><a href="#cb2-11" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-12"><a href="#cb2-12" aria-hidden="true" tabindex="-1"></a><span class="co"># Core IDs (QoG typically uses cname for country names)</span></span>
+<span id="cb2-13"><a href="#cb2-13" aria-hidden="true" tabindex="-1"></a>country_col <span class="ot">&lt;-</span> <span class="fu">find_col</span>(qog, <span class="fu">c</span>(<span class="st">"cname"</span>,<span class="st">"country"</span>,<span class="st">"CNAME"</span>), <span class="st">"country"</span>)</span>
+<span id="cb2-14"><a href="#cb2-14" aria-hidden="true" tabindex="-1"></a>year_col    <span class="ot">&lt;-</span> <span class="fu">find_col</span>(qog, <span class="fu">c</span>(<span class="st">"year"</span>,<span class="st">"Year"</span>), <span class="st">"year"</span>)</span>
+<span id="cb2-15"><a href="#cb2-15" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-16"><a href="#cb2-16" aria-hidden="true" tabindex="-1"></a><span class="co"># Focus IV: Left strength = social democratic + left-socialist seat shares</span></span>
+<span id="cb2-17"><a href="#cb2-17" aria-hidden="true" tabindex="-1"></a>cpds_ls_col  <span class="ot">&lt;-</span> <span class="fu">find_col</span>(qog, <span class="fu">c</span>(<span class="st">"cpds_ls"</span>),  <span class="st">"CPDS social democratic seats"</span>)</span>
+<span id="cb2-18"><a href="#cb2-18" aria-hidden="true" tabindex="-1"></a>cpds_lls_col <span class="ot">&lt;-</span> <span class="fu">find_col</span>(qog, <span class="fu">c</span>(<span class="st">"cpds_lls"</span>), <span class="st">"CPDS left-socialist seats"</span>)</span>
+<span id="cb2-19"><a href="#cb2-19" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-20"><a href="#cb2-20" aria-hidden="true" tabindex="-1"></a><span class="co"># Outcomes (DVs)</span></span>
+<span id="cb2-21"><a href="#cb2-21" aria-hidden="true" tabindex="-1"></a>ipu_l_col     <span class="ot">&lt;-</span> <span class="fu">find_col</span>(qog, <span class="fu">c</span>(<span class="st">"ipu_l_sw"</span>),     <span class="st">"IPU women share lower/single house"</span>)</span>
+<span id="cb2-22"><a href="#cb2-22" aria-hidden="true" tabindex="-1"></a>wdi_wip_col   <span class="ot">&lt;-</span> <span class="fu">find_col</span>(qog, <span class="fu">c</span>(<span class="st">"wdi_wip"</span>),      <span class="st">"WDI women in parliament"</span>)</span>
+<span id="cb2-23"><a href="#cb2-23" aria-hidden="true" tabindex="-1"></a>vdem_gender_col <span class="ot">&lt;-</span> <span class="fu">find_col</span>(qog, <span class="fu">c</span>(<span class="st">"vdem_gender"</span>), <span class="st">"V-Dem women political empowerment"</span>)</span>
+<span id="cb2-24"><a href="#cb2-24" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-25"><a href="#cb2-25" aria-hidden="true" tabindex="-1"></a><span class="co"># Controls</span></span>
+<span id="cb2-26"><a href="#cb2-26" aria-hidden="true" tabindex="-1"></a>pwt_hci_col     <span class="ot">&lt;-</span> <span class="fu">find_col</span>(qog, <span class="fu">c</span>(<span class="st">"pwt_hci"</span>),        <span class="st">"Human capital index (PWT)"</span>)</span>
+<span id="cb2-27"><a href="#cb2-27" aria-hidden="true" tabindex="-1"></a>wdi_internet_col<span class="ot">&lt;-</span> <span class="fu">find_col</span>(qog, <span class="fu">c</span>(<span class="st">"wdi_internet"</span>),   <span class="st">"Internet users (% pop)"</span>)</span>
+<span id="cb2-28"><a href="#cb2-28" aria-hidden="true" tabindex="-1"></a>wdi_unemp_col   <span class="ot">&lt;-</span> <span class="fu">find_col</span>(qog, <span class="fu">c</span>(<span class="st">"wdi_unempilo"</span>),   <span class="st">"Unemployment (ILO modeled)"</span>)</span>
+<span id="cb2-29"><a href="#cb2-29" aria-hidden="true" tabindex="-1"></a>vdem_libdem_col <span class="ot">&lt;-</span> <span class="fu">find_col</span>(qog, <span class="fu">c</span>(<span class="st">"vdem_libdem"</span>),    <span class="st">"Liberal democracy index"</span>)</span>
+<span id="cb2-30"><a href="#cb2-30" aria-hidden="true" tabindex="-1"></a>iaep_es_col     <span class="ot">&lt;-</span> <span class="fu">find_col</span>(qog, <span class="fu">c</span>(<span class="st">"iaep_es"</span>),        <span class="st">"Electoral system (IAEP)"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 </div>
 </section>
@@ -356,48 +302,48 @@ Omitted ‘LazyData’ from DESCRIPTION
 <div class="cell">
 <details open="" class="code-fold">
 <summary>Code</summary>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a>nordics     <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="st">"Denmark"</span>,<span class="st">"Finland"</span>,<span class="st">"Iceland"</span>,<span class="st">"Norway"</span>,<span class="st">"Sweden"</span>)</span>
-<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a>anglo       <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="st">"United Kingdom"</span>,<span class="st">"United States"</span>,<span class="st">"Canada"</span>,<span class="st">"Australia"</span>,<span class="st">"New Zealand"</span>,<span class="st">"Ireland"</span>)</span>
-<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a>continental <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="st">"Germany"</span>,<span class="st">"France"</span>,<span class="st">"Netherlands"</span>,<span class="st">"Belgium"</span>,<span class="st">"Austria"</span>,<span class="st">"Switzerland"</span>,<span class="st">"Luxembourg"</span>)</span>
-<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb5-5"><a href="#cb5-5" aria-hidden="true" tabindex="-1"></a>dat <span class="ot">&lt;-</span> qog <span class="sc">%&gt;%</span></span>
-<span id="cb5-6"><a href="#cb5-6" aria-hidden="true" tabindex="-1"></a>  <span class="fu">transmute</span>(</span>
-<span id="cb5-7"><a href="#cb5-7" aria-hidden="true" tabindex="-1"></a>    <span class="at">country =</span> .data[[country_col]],</span>
-<span id="cb5-8"><a href="#cb5-8" aria-hidden="true" tabindex="-1"></a>    <span class="at">year    =</span> .data[[year_col]],</span>
-<span id="cb5-9"><a href="#cb5-9" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb5-10"><a href="#cb5-10" aria-hidden="true" tabindex="-1"></a>    <span class="co"># DVs</span></span>
-<span id="cb5-11"><a href="#cb5-11" aria-hidden="true" tabindex="-1"></a>    <span class="at">DEP_ipu_l_sw     =</span> .data[[ipu_l_col]],</span>
-<span id="cb5-12"><a href="#cb5-12" aria-hidden="true" tabindex="-1"></a>    <span class="at">DEP_wdi_wip      =</span> .data[[wdi_wip_col]],</span>
-<span id="cb5-13"><a href="#cb5-13" aria-hidden="true" tabindex="-1"></a>    <span class="at">DEP_vdem_gender  =</span> .data[[vdem_gender_col]],</span>
-<span id="cb5-14"><a href="#cb5-14" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb5-15"><a href="#cb5-15" aria-hidden="true" tabindex="-1"></a>    <span class="co"># Focus IV: Left strength = cpds_ls + cpds_lls (sum available parts), then scale</span></span>
-<span id="cb5-16"><a href="#cb5-16" aria-hidden="true" tabindex="-1"></a>    <span class="at">left_strength_raw =</span> dplyr<span class="sc">::</span><span class="fu">coalesce</span>(.data[[cpds_ls_col]], <span class="dv">0</span>) <span class="sc">+</span></span>
-<span id="cb5-17"><a href="#cb5-17" aria-hidden="true" tabindex="-1"></a>                        dplyr<span class="sc">::</span><span class="fu">coalesce</span>(.data[[cpds_lls_col]], <span class="dv">0</span>),</span>
-<span id="cb5-18"><a href="#cb5-18" aria-hidden="true" tabindex="-1"></a>    <span class="at">CONT_left   =</span> <span class="fu">as.numeric</span>(<span class="fu">scale</span>(left_strength_raw)),</span>
-<span id="cb5-19"><a href="#cb5-19" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb5-20"><a href="#cb5-20" aria-hidden="true" tabindex="-1"></a>    <span class="co"># Controls (scaled for comparability)</span></span>
-<span id="cb5-21"><a href="#cb5-21" aria-hidden="true" tabindex="-1"></a>    <span class="at">CONT_hci       =</span> <span class="fu">as.numeric</span>(<span class="fu">scale</span>(.data[[pwt_hci_col]])),</span>
-<span id="cb5-22"><a href="#cb5-22" aria-hidden="true" tabindex="-1"></a>    <span class="at">CONT_internet  =</span> <span class="fu">as.numeric</span>(<span class="fu">scale</span>(.data[[wdi_internet_col]])),</span>
-<span id="cb5-23"><a href="#cb5-23" aria-hidden="true" tabindex="-1"></a>    <span class="at">CONT_unemp     =</span> <span class="fu">as.numeric</span>(<span class="fu">scale</span>(.data[[wdi_unemp_col]])),</span>
-<span id="cb5-24"><a href="#cb5-24" aria-hidden="true" tabindex="-1"></a>    <span class="at">CONT_libdem    =</span> <span class="fu">as.numeric</span>(<span class="fu">scale</span>(.data[[vdem_libdem_col]])),</span>
-<span id="cb5-25"><a href="#cb5-25" aria-hidden="true" tabindex="-1"></a>    <span class="co"># PR vs non-PR: IAEP electoral system = 3 (PR) or 4 (Mixed) -&gt; treat as PR=1 (common practice in comp. pol.)</span></span>
-<span id="cb5-26"><a href="#cb5-26" aria-hidden="true" tabindex="-1"></a>    <span class="at">pr_flag        =</span> dplyr<span class="sc">::</span><span class="fu">case_when</span>(.data[[iaep_es_col]] <span class="sc">%in%</span> <span class="fu">c</span>(<span class="dv">3</span>,<span class="dv">4</span>) <span class="sc">~</span> <span class="dv">1</span>L, </span>
-<span id="cb5-27"><a href="#cb5-27" aria-hidden="true" tabindex="-1"></a>                                      .data[[iaep_es_col]] <span class="sc">%in%</span> <span class="fu">c</span>(<span class="dv">1</span>,<span class="dv">2</span>) <span class="sc">~</span> <span class="dv">0</span>L, </span>
-<span id="cb5-28"><a href="#cb5-28" aria-hidden="true" tabindex="-1"></a>                                      <span class="cn">TRUE</span> <span class="sc">~</span> <span class="cn">NA_integer_</span>),</span>
-<span id="cb5-29"><a href="#cb5-29" aria-hidden="true" tabindex="-1"></a>    <span class="at">CONT_pr        =</span> <span class="fu">as.numeric</span>(<span class="fu">scale</span>(pr_flag)),</span>
-<span id="cb5-30"><a href="#cb5-30" aria-hidden="true" tabindex="-1"></a>    <span class="at">FEgroup =</span> .data[[country_col]],</span>
-<span id="cb5-31"><a href="#cb5-31" aria-hidden="true" tabindex="-1"></a>    <span class="at">FEtime  =</span> .data[[year_col]]</span>
-<span id="cb5-32"><a href="#cb5-32" aria-hidden="true" tabindex="-1"></a>  ) <span class="sc">%&gt;%</span></span>
-<span id="cb5-33"><a href="#cb5-33" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(</span>
-<span id="cb5-34"><a href="#cb5-34" aria-hidden="true" tabindex="-1"></a>    <span class="at">SAMPLE_all         =</span> <span class="dv">1</span>L,</span>
-<span id="cb5-35"><a href="#cb5-35" aria-hidden="true" tabindex="-1"></a>    <span class="at">SAMPLE_1990_2008   =</span> <span class="fu">as.integer</span>(year <span class="sc">&gt;=</span> <span class="dv">1990</span> <span class="sc">&amp;</span> year <span class="sc">&lt;=</span> <span class="dv">2008</span>),</span>
-<span id="cb5-36"><a href="#cb5-36" aria-hidden="true" tabindex="-1"></a>    <span class="at">SAMPLE_post2009    =</span> <span class="fu">as.integer</span>(year <span class="sc">&gt;=</span> <span class="dv">2009</span>),</span>
-<span id="cb5-37"><a href="#cb5-37" aria-hidden="true" tabindex="-1"></a>    <span class="at">SAMPLE_nordics     =</span> <span class="fu">as.integer</span>(country <span class="sc">%in%</span> nordics),</span>
-<span id="cb5-38"><a href="#cb5-38" aria-hidden="true" tabindex="-1"></a>    <span class="at">SAMPLE_anglo       =</span> <span class="fu">as.integer</span>(country <span class="sc">%in%</span> anglo),</span>
-<span id="cb5-39"><a href="#cb5-39" aria-hidden="true" tabindex="-1"></a>    <span class="at">SAMPLE_continental =</span> <span class="fu">as.integer</span>(country <span class="sc">%in%</span> continental)</span>
-<span id="cb5-40"><a href="#cb5-40" aria-hidden="true" tabindex="-1"></a>  ) <span class="sc">%&gt;%</span></span>
-<span id="cb5-41"><a href="#cb5-41" aria-hidden="true" tabindex="-1"></a>  <span class="co"># Require focus IV + at least one DV observed</span></span>
-<span id="cb5-42"><a href="#cb5-42" aria-hidden="true" tabindex="-1"></a>  <span class="fu">filter</span>(<span class="sc">!</span><span class="fu">is.na</span>(CONT_left) <span class="sc">&amp;</span> (<span class="sc">!</span><span class="fu">is.na</span>(DEP_ipu_l_sw) <span class="sc">&amp;</span> <span class="sc">!</span><span class="fu">is.na</span>(DEP_wdi_wip) <span class="sc">&amp;</span> <span class="sc">!</span><span class="fu">is.na</span>(DEP_vdem_gender)))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a>nordics     <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="st">"Denmark"</span>,<span class="st">"Finland"</span>,<span class="st">"Iceland"</span>,<span class="st">"Norway"</span>,<span class="st">"Sweden"</span>)</span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a>anglo       <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="st">"United Kingdom"</span>,<span class="st">"United States"</span>,<span class="st">"Canada"</span>,<span class="st">"Australia"</span>,<span class="st">"New Zealand"</span>,<span class="st">"Ireland"</span>)</span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a>continental <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="st">"Germany"</span>,<span class="st">"France"</span>,<span class="st">"Netherlands"</span>,<span class="st">"Belgium"</span>,<span class="st">"Austria"</span>,<span class="st">"Switzerland"</span>,<span class="st">"Luxembourg"</span>)</span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a>dat <span class="ot">&lt;-</span> qog <span class="sc">%&gt;%</span></span>
+<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a>  <span class="fu">transmute</span>(</span>
+<span id="cb3-7"><a href="#cb3-7" aria-hidden="true" tabindex="-1"></a>    <span class="at">country =</span> .data[[country_col]],</span>
+<span id="cb3-8"><a href="#cb3-8" aria-hidden="true" tabindex="-1"></a>    <span class="at">year    =</span> .data[[year_col]],</span>
+<span id="cb3-9"><a href="#cb3-9" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-10"><a href="#cb3-10" aria-hidden="true" tabindex="-1"></a>    <span class="co"># DVs</span></span>
+<span id="cb3-11"><a href="#cb3-11" aria-hidden="true" tabindex="-1"></a>    <span class="at">DEP_ipu_l_sw     =</span> .data[[ipu_l_col]],</span>
+<span id="cb3-12"><a href="#cb3-12" aria-hidden="true" tabindex="-1"></a>    <span class="at">DEP_wdi_wip      =</span> .data[[wdi_wip_col]],</span>
+<span id="cb3-13"><a href="#cb3-13" aria-hidden="true" tabindex="-1"></a>    <span class="at">DEP_vdem_gender  =</span> .data[[vdem_gender_col]],</span>
+<span id="cb3-14"><a href="#cb3-14" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-15"><a href="#cb3-15" aria-hidden="true" tabindex="-1"></a>    <span class="co"># Focus IV: Left strength = cpds_ls + cpds_lls (sum available parts), then scale</span></span>
+<span id="cb3-16"><a href="#cb3-16" aria-hidden="true" tabindex="-1"></a>    <span class="at">left_strength_raw =</span> dplyr<span class="sc">::</span><span class="fu">coalesce</span>(.data[[cpds_ls_col]], <span class="dv">0</span>) <span class="sc">+</span></span>
+<span id="cb3-17"><a href="#cb3-17" aria-hidden="true" tabindex="-1"></a>                        dplyr<span class="sc">::</span><span class="fu">coalesce</span>(.data[[cpds_lls_col]], <span class="dv">0</span>),</span>
+<span id="cb3-18"><a href="#cb3-18" aria-hidden="true" tabindex="-1"></a>    <span class="at">CONT_left   =</span> <span class="fu">as.numeric</span>(<span class="fu">scale</span>(left_strength_raw)),</span>
+<span id="cb3-19"><a href="#cb3-19" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-20"><a href="#cb3-20" aria-hidden="true" tabindex="-1"></a>    <span class="co"># Controls (scaled for comparability)</span></span>
+<span id="cb3-21"><a href="#cb3-21" aria-hidden="true" tabindex="-1"></a>    <span class="at">CONT_hci       =</span> <span class="fu">as.numeric</span>(<span class="fu">scale</span>(.data[[pwt_hci_col]])),</span>
+<span id="cb3-22"><a href="#cb3-22" aria-hidden="true" tabindex="-1"></a>    <span class="at">CONT_internet  =</span> <span class="fu">as.numeric</span>(<span class="fu">scale</span>(.data[[wdi_internet_col]])),</span>
+<span id="cb3-23"><a href="#cb3-23" aria-hidden="true" tabindex="-1"></a>    <span class="at">CONT_unemp     =</span> <span class="fu">as.numeric</span>(<span class="fu">scale</span>(.data[[wdi_unemp_col]])),</span>
+<span id="cb3-24"><a href="#cb3-24" aria-hidden="true" tabindex="-1"></a>    <span class="at">CONT_libdem    =</span> <span class="fu">as.numeric</span>(<span class="fu">scale</span>(.data[[vdem_libdem_col]])),</span>
+<span id="cb3-25"><a href="#cb3-25" aria-hidden="true" tabindex="-1"></a>    <span class="co"># PR vs non-PR: IAEP electoral system = 3 (PR) or 4 (Mixed) -&gt; treat as PR=1 (common practice in comp. pol.)</span></span>
+<span id="cb3-26"><a href="#cb3-26" aria-hidden="true" tabindex="-1"></a>    <span class="at">pr_flag        =</span> dplyr<span class="sc">::</span><span class="fu">case_when</span>(.data[[iaep_es_col]] <span class="sc">%in%</span> <span class="fu">c</span>(<span class="dv">3</span>,<span class="dv">4</span>) <span class="sc">~</span> <span class="dv">1</span>L, </span>
+<span id="cb3-27"><a href="#cb3-27" aria-hidden="true" tabindex="-1"></a>                                      .data[[iaep_es_col]] <span class="sc">%in%</span> <span class="fu">c</span>(<span class="dv">1</span>,<span class="dv">2</span>) <span class="sc">~</span> <span class="dv">0</span>L, </span>
+<span id="cb3-28"><a href="#cb3-28" aria-hidden="true" tabindex="-1"></a>                                      <span class="cn">TRUE</span> <span class="sc">~</span> <span class="cn">NA_integer_</span>),</span>
+<span id="cb3-29"><a href="#cb3-29" aria-hidden="true" tabindex="-1"></a>    <span class="at">CONT_pr        =</span> <span class="fu">as.numeric</span>(<span class="fu">scale</span>(pr_flag)),</span>
+<span id="cb3-30"><a href="#cb3-30" aria-hidden="true" tabindex="-1"></a>    <span class="at">FEgroup =</span> .data[[country_col]],</span>
+<span id="cb3-31"><a href="#cb3-31" aria-hidden="true" tabindex="-1"></a>    <span class="at">FEtime  =</span> .data[[year_col]]</span>
+<span id="cb3-32"><a href="#cb3-32" aria-hidden="true" tabindex="-1"></a>  ) <span class="sc">%&gt;%</span></span>
+<span id="cb3-33"><a href="#cb3-33" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(</span>
+<span id="cb3-34"><a href="#cb3-34" aria-hidden="true" tabindex="-1"></a>    <span class="at">SAMPLE_all         =</span> <span class="dv">1</span>L,</span>
+<span id="cb3-35"><a href="#cb3-35" aria-hidden="true" tabindex="-1"></a>    <span class="at">SAMPLE_1990_2008   =</span> <span class="fu">as.integer</span>(year <span class="sc">&gt;=</span> <span class="dv">1990</span> <span class="sc">&amp;</span> year <span class="sc">&lt;=</span> <span class="dv">2008</span>),</span>
+<span id="cb3-36"><a href="#cb3-36" aria-hidden="true" tabindex="-1"></a>    <span class="at">SAMPLE_post2009    =</span> <span class="fu">as.integer</span>(year <span class="sc">&gt;=</span> <span class="dv">2009</span>),</span>
+<span id="cb3-37"><a href="#cb3-37" aria-hidden="true" tabindex="-1"></a>    <span class="at">SAMPLE_nordics     =</span> <span class="fu">as.integer</span>(country <span class="sc">%in%</span> nordics),</span>
+<span id="cb3-38"><a href="#cb3-38" aria-hidden="true" tabindex="-1"></a>    <span class="at">SAMPLE_anglo       =</span> <span class="fu">as.integer</span>(country <span class="sc">%in%</span> anglo),</span>
+<span id="cb3-39"><a href="#cb3-39" aria-hidden="true" tabindex="-1"></a>    <span class="at">SAMPLE_continental =</span> <span class="fu">as.integer</span>(country <span class="sc">%in%</span> continental)</span>
+<span id="cb3-40"><a href="#cb3-40" aria-hidden="true" tabindex="-1"></a>  ) <span class="sc">%&gt;%</span></span>
+<span id="cb3-41"><a href="#cb3-41" aria-hidden="true" tabindex="-1"></a>  <span class="co"># Require focus IV + at least one DV observed</span></span>
+<span id="cb3-42"><a href="#cb3-42" aria-hidden="true" tabindex="-1"></a>  <span class="fu">filter</span>(<span class="sc">!</span><span class="fu">is.na</span>(CONT_left) <span class="sc">&amp;</span> (<span class="sc">!</span><span class="fu">is.na</span>(DEP_ipu_l_sw) <span class="sc">&amp;</span> <span class="sc">!</span><span class="fu">is.na</span>(DEP_wdi_wip) <span class="sc">&amp;</span> <span class="sc">!</span><span class="fu">is.na</span>(DEP_vdem_gender)))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 </div>
 </section>
@@ -406,14 +352,14 @@ Omitted ‘LazyData’ from DESCRIPTION
 <div class="cell">
 <details open="" class="code-fold">
 <summary>Code</summary>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a>specs <span class="ot">&lt;-</span> <span class="fu">list</span>(</span>
-<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a>  <span class="at">dep  =</span> <span class="fu">c</span>(<span class="st">"DEP_ipu_l_sw"</span>,<span class="st">"DEP_wdi_wip"</span>,<span class="st">"DEP_vdem_gender"</span>),</span>
-<span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a>  <span class="at">cont =</span> <span class="fu">c</span>(<span class="st">"CONT_left"</span>,<span class="st">"CONT_hci"</span>,<span class="st">"CONT_internet"</span>,<span class="st">"CONT_unemp"</span>,<span class="st">"CONT_libdem"</span>,<span class="st">"CONT_pr"</span>),</span>
-<span id="cb6-4"><a href="#cb6-4" aria-hidden="true" tabindex="-1"></a>  <span class="at">fes  =</span> <span class="fu">c</span>(<span class="st">"none"</span>,<span class="st">"group"</span>,<span class="st">"time"</span>,<span class="st">"time+group"</span>),</span>
-<span id="cb6-5"><a href="#cb6-5" aria-hidden="true" tabindex="-1"></a>  <span class="at">set  =</span> <span class="fu">c</span>(<span class="st">"simple"</span>,<span class="st">"robust"</span>,<span class="st">"clustered"</span>),</span>
-<span id="cb6-6"><a href="#cb6-6" aria-hidden="true" tabindex="-1"></a>  <span class="at">sample =</span> <span class="fu">c</span>(<span class="st">"SAMPLE_all"</span>, <span class="st">"SAMPLE_1990_2008"</span>,<span class="st">"SAMPLE_post2009"</span>,</span>
-<span id="cb6-7"><a href="#cb6-7" aria-hidden="true" tabindex="-1"></a>             <span class="st">"SAMPLE_nordics"</span>,<span class="st">"SAMPLE_anglo"</span>,<span class="st">"SAMPLE_continental"</span>)</span>
-<span id="cb6-8"><a href="#cb6-8" aria-hidden="true" tabindex="-1"></a>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a>specs <span class="ot">&lt;-</span> <span class="fu">list</span>(</span>
+<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a>  <span class="at">dep  =</span> <span class="fu">c</span>(<span class="st">"DEP_ipu_l_sw"</span>,<span class="st">"DEP_wdi_wip"</span>,<span class="st">"DEP_vdem_gender"</span>),</span>
+<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a>  <span class="at">cont =</span> <span class="fu">c</span>(<span class="st">"CONT_left"</span>,<span class="st">"CONT_hci"</span>,<span class="st">"CONT_internet"</span>,<span class="st">"CONT_unemp"</span>,<span class="st">"CONT_libdem"</span>,<span class="st">"CONT_pr"</span>),</span>
+<span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a>  <span class="at">fes  =</span> <span class="fu">c</span>(<span class="st">"none"</span>,<span class="st">"group"</span>,<span class="st">"time"</span>,<span class="st">"time+group"</span>),</span>
+<span id="cb4-5"><a href="#cb4-5" aria-hidden="true" tabindex="-1"></a>  <span class="at">set  =</span> <span class="fu">c</span>(<span class="st">"simple"</span>,<span class="st">"robust"</span>,<span class="st">"clustered"</span>),</span>
+<span id="cb4-6"><a href="#cb4-6" aria-hidden="true" tabindex="-1"></a>  <span class="at">sample =</span> <span class="fu">c</span>(<span class="st">"SAMPLE_all"</span>, <span class="st">"SAMPLE_1990_2008"</span>,<span class="st">"SAMPLE_post2009"</span>,</span>
+<span id="cb4-7"><a href="#cb4-7" aria-hidden="true" tabindex="-1"></a>             <span class="st">"SAMPLE_nordics"</span>,<span class="st">"SAMPLE_anglo"</span>,<span class="st">"SAMPLE_continental"</span>)</span>
+<span id="cb4-8"><a href="#cb4-8" aria-hidden="true" tabindex="-1"></a>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 </div>
 </section>
@@ -422,12 +368,12 @@ Omitted ‘LazyData’ from DESCRIPTION
 <div class="cell">
 <details open="" class="code-fold">
 <summary>Code</summary>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a>res <span class="ot">&lt;-</span> <span class="fu">estimate_model_space</span>(</span>
-<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a>  <span class="at">df        =</span> dat,</span>
-<span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a>  <span class="at">focus_var =</span> <span class="st">"CONT_left"</span>,</span>
-<span id="cb7-4"><a href="#cb7-4" aria-hidden="true" tabindex="-1"></a>  <span class="at">specs     =</span> specs,</span>
-<span id="cb7-5"><a href="#cb7-5" aria-hidden="true" tabindex="-1"></a>  <span class="at">space_n   =</span> <span class="dv">5000</span></span>
-<span id="cb7-6"><a href="#cb7-6" aria-hidden="true" tabindex="-1"></a>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a>res <span class="ot">&lt;-</span> <span class="fu">estimate_model_space</span>(</span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a>  <span class="at">df        =</span> dat,</span>
+<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a>  <span class="at">focus_var =</span> <span class="st">"CONT_left"</span>,</span>
+<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a>  <span class="at">specs     =</span> specs,</span>
+<span id="cb5-5"><a href="#cb5-5" aria-hidden="true" tabindex="-1"></a>  <span class="at">space_n   =</span> <span class="dv">5000</span></span>
+<span id="cb5-6"><a href="#cb5-6" aria-hidden="true" tabindex="-1"></a>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 </div>
 </section>
@@ -436,7 +382,7 @@ Omitted ‘LazyData’ from DESCRIPTION
 <div class="cell">
 <details open="" class="code-fold">
 <summary>Code</summary>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb8"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a>res_filt <span class="ot">&lt;-</span> <span class="fu">filter_model_space</span>(res, <span class="at">top_aic_pct =</span> <span class="fl">0.25</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a>res_filt <span class="ot">&lt;-</span> <span class="fu">filter_model_space</span>(res, <span class="at">top_aic_pct =</span> <span class="fl">0.25</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 </div>
 </section>
@@ -445,22 +391,22 @@ Omitted ‘LazyData’ from DESCRIPTION
 <div class="cell">
 <details open="" class="code-fold">
 <summary>Code</summary>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb9"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a>shares_all <span class="ot">&lt;-</span> <span class="fu">calculate_sign_shares</span>(res, <span class="at">dimension =</span> <span class="cn">NULL</span>)</span>
-<span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a>shares_all</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a>shares_all <span class="ot">&lt;-</span> <span class="fu">calculate_sign_shares</span>(res, <span class="at">dimension =</span> <span class="cn">NULL</span>)</span>
+<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a>shares_all</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 <div class="cell-output-display">
 <div data-pagedtable="false">
   <script data-pagedtable-source="" type="application/json">
-{"columns":[{"label":["sig_sign"],"name":[1],"type":["chr"],"align":["left"]},{"label":["freq"],"name":[2],"type":["int"],"align":["right"]},{"label":["freq_total"],"name":[3],"type":["int"],"align":["right"]},{"label":["share"],"name":[4],"type":["dbl"],"align":["right"]},{"label":["perc"],"name":[5],"type":["dbl"],"align":["right"]}],"data":[{"1":"not significant","2":"2500","3":"5000","4":"0.5000","5":"0.0000"},{"1":"significant negative","2":"223","3":"5000","4":"0.0446","5":"-0.0446"},{"1":"significant positive","2":"2277","3":"5000","4":"0.4554","5":"0.4554"}],"options":{"columns":{"min":{},"max":[10]},"rows":{"min":[10],"max":[10]},"pages":{}}}
+{"columns":[{"label":["sig_sign"],"name":[1],"type":["chr"],"align":["left"]},{"label":["freq"],"name":[2],"type":["int"],"align":["right"]},{"label":["freq_total"],"name":[3],"type":["int"],"align":["right"]},{"label":["share"],"name":[4],"type":["dbl"],"align":["right"]},{"label":["perc"],"name":[5],"type":["dbl"],"align":["right"]}],"data":[{"1":"not significant","2":"2526","3":"5000","4":"0.5052","5":"0.0000"},{"1":"significant negative","2":"227","3":"5000","4":"0.0454","5":"-0.0454"},{"1":"significant positive","2":"2247","3":"5000","4":"0.4494","5":"0.4494"}],"options":{"columns":{"min":{},"max":[10]},"rows":{"min":[10],"max":[10]},"pages":{}}}
   </script>
 </div>
 </div>
 <details open="" class="code-fold">
 <summary>Code</summary>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb10"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> (d <span class="cf">in</span> <span class="fu">c</span>(<span class="st">"dep"</span>,<span class="st">"fes"</span>,<span class="st">"set"</span>,<span class="st">"sample"</span>)) {</span>
-<span id="cb10-2"><a href="#cb10-2" aria-hidden="true" tabindex="-1"></a>  s <span class="ot">&lt;-</span> <span class="fu">calculate_sign_shares</span>(res, <span class="at">dimension =</span> d)</span>
-<span id="cb10-3"><a href="#cb10-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">print</span>(<span class="fu">plot_sign_share</span>(s, <span class="at">dimension =</span> d))</span>
-<span id="cb10-4"><a href="#cb10-4" aria-hidden="true" tabindex="-1"></a>}</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb8"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> (d <span class="cf">in</span> <span class="fu">c</span>(<span class="st">"dep"</span>,<span class="st">"fes"</span>,<span class="st">"set"</span>,<span class="st">"sample"</span>)) {</span>
+<span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a>  s <span class="ot">&lt;-</span> <span class="fu">calculate_sign_shares</span>(res, <span class="at">dimension =</span> d)</span>
+<span id="cb8-3"><a href="#cb8-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">print</span>(<span class="fu">plot_sign_share</span>(s, <span class="at">dimension =</span> d))</span>
+<span id="cb8-4"><a href="#cb8-4" aria-hidden="true" tabindex="-1"></a>}</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 <div class="cell-output-display">
 <div>
@@ -497,14 +443,14 @@ Omitted ‘LazyData’ from DESCRIPTION
 <div class="cell">
 <details open="" class="code-fold">
 <summary>Code</summary>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb11"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a>nn_out <span class="ot">&lt;-</span> <span class="fu">find_uncertainty_source_neigh</span>(</span>
-<span id="cb11-2"><a href="#cb11-2" aria-hidden="true" tabindex="-1"></a>  <span class="at">specs   =</span> specs,</span>
-<span id="cb11-3"><a href="#cb11-3" aria-hidden="true" tabindex="-1"></a>  <span class="at">df      =</span> dat,</span>
-<span id="cb11-4"><a href="#cb11-4" aria-hidden="true" tabindex="-1"></a>  <span class="at">focus   =</span> <span class="st">"CONT_left"</span>,</span>
-<span id="cb11-5"><a href="#cb11-5" aria-hidden="true" tabindex="-1"></a>  <span class="at">n_draws =</span> <span class="dv">400</span>,</span>
-<span id="cb11-6"><a href="#cb11-6" aria-hidden="true" tabindex="-1"></a>  <span class="at">seed    =</span> <span class="dv">2025</span></span>
-<span id="cb11-7"><a href="#cb11-7" aria-hidden="true" tabindex="-1"></a>)</span>
-<span id="cb11-8"><a href="#cb11-8" aria-hidden="true" tabindex="-1"></a><span class="fu">plot_importance_neigh</span>(nn_out)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb9"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a>nn_out <span class="ot">&lt;-</span> <span class="fu">find_uncertainty_source_neigh</span>(</span>
+<span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a>  <span class="at">specs   =</span> specs,</span>
+<span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1"></a>  <span class="at">df      =</span> dat,</span>
+<span id="cb9-4"><a href="#cb9-4" aria-hidden="true" tabindex="-1"></a>  <span class="at">focus   =</span> <span class="st">"CONT_left"</span>,</span>
+<span id="cb9-5"><a href="#cb9-5" aria-hidden="true" tabindex="-1"></a>  <span class="at">n_draws =</span> <span class="dv">400</span>,</span>
+<span id="cb9-6"><a href="#cb9-6" aria-hidden="true" tabindex="-1"></a>  <span class="at">seed    =</span> <span class="dv">2025</span></span>
+<span id="cb9-7"><a href="#cb9-7" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb9-8"><a href="#cb9-8" aria-hidden="true" tabindex="-1"></a><span class="fu">plot_importance_neigh</span>(nn_out)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 <div class="cell-output-display">
 <div>
@@ -520,8 +466,8 @@ Omitted ‘LazyData’ from DESCRIPTION
 <div class="cell">
 <details open="" class="code-fold">
 <summary>Code</summary>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb12"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a>mlogit_out <span class="ot">&lt;-</span> <span class="fu">find_uncertainty_source_mlogit</span>(res, <span class="at">focus=</span><span class="st">"CONT_left"</span>)</span>
-<span id="cb12-2"><a href="#cb12-2" aria-hidden="true" tabindex="-1"></a><span class="fu">plot_importance_mlogit</span>(mlogit_out, <span class="at">aggregate=</span><span class="cn">TRUE</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb10"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a>mlogit_out <span class="ot">&lt;-</span> <span class="fu">find_uncertainty_source_mlogit</span>(res, <span class="at">focus=</span><span class="st">"CONT_left"</span>)</span>
+<span id="cb10-2"><a href="#cb10-2" aria-hidden="true" tabindex="-1"></a><span class="fu">plot_importance_mlogit</span>(mlogit_out, <span class="at">aggregate=</span><span class="cn">TRUE</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 <div class="cell-output-display">
 <div>
@@ -532,7 +478,7 @@ Omitted ‘LazyData’ from DESCRIPTION
 </div>
 <details open="" class="code-fold">
 <summary>Code</summary>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb13"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a><span class="fu">plot_importance_mlogit</span>(mlogit_out, <span class="at">aggregate=</span><span class="cn">FALSE</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb11"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a><span class="fu">plot_importance_mlogit</span>(mlogit_out, <span class="at">aggregate=</span><span class="cn">FALSE</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 <div class="cell-output-display">
 <div>
@@ -548,24 +494,24 @@ Omitted ‘LazyData’ from DESCRIPTION
 <div class="cell">
 <details open="" class="code-fold">
 <summary>Code</summary>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb14"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a><span class="co"># install.packages(c("keras","vip"))</span></span>
-<span id="cb14-2"><a href="#cb14-2" aria-hidden="true" tabindex="-1"></a><span class="co"># keras::install_keras()</span></span>
-<span id="cb14-3"><a href="#cb14-3" aria-hidden="true" tabindex="-1"></a><span class="co"># use_python("~/miniforge3/bin/python") # make sure you use the correct python and tensorflow version</span></span>
-<span id="cb14-4"><a href="#cb14-4" aria-hidden="true" tabindex="-1"></a><span class="co"># use_condaenv("tf_env")</span></span>
-<span id="cb14-5"><a href="#cb14-5" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb14-6"><a href="#cb14-6" aria-hidden="true" tabindex="-1"></a>nn_out <span class="ot">&lt;-</span> <span class="fu">find_uncertainty_source_neuronet</span>(</span>
-<span id="cb14-7"><a href="#cb14-7" aria-hidden="true" tabindex="-1"></a>  <span class="at">res    =</span> res,</span>
-<span id="cb14-8"><a href="#cb14-8" aria-hidden="true" tabindex="-1"></a>  <span class="at">focus  =</span> <span class="st">"CONT_left"</span>,</span>
-<span id="cb14-9"><a href="#cb14-9" aria-hidden="true" tabindex="-1"></a>  <span class="at">epochs =</span> <span class="dv">15</span>,</span>
-<span id="cb14-10"><a href="#cb14-10" aria-hidden="true" tabindex="-1"></a>  <span class="at">batch_size =</span> <span class="dv">256</span>,</span>
-<span id="cb14-11"><a href="#cb14-11" aria-hidden="true" tabindex="-1"></a>  <span class="at">verbose =</span> <span class="dv">0</span></span>
-<span id="cb14-12"><a href="#cb14-12" aria-hidden="true" tabindex="-1"></a>)</span>
-<span id="cb14-13"><a href="#cb14-13" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb14-14"><a href="#cb14-14" aria-hidden="true" tabindex="-1"></a>p1 <span class="ot">&lt;-</span> <span class="fu">plot_importance_neuronet</span>(nn_out, <span class="at">aggregate =</span> <span class="cn">TRUE</span>)</span>
-<span id="cb14-15"><a href="#cb14-15" aria-hidden="true" tabindex="-1"></a>p2 <span class="ot">&lt;-</span> <span class="fu">plot_importance_neuronet</span>(nn_out, <span class="at">aggregate =</span> <span class="cn">FALSE</span>)</span>
-<span id="cb14-16"><a href="#cb14-16" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb14-17"><a href="#cb14-17" aria-hidden="true" tabindex="-1"></a><span class="fu">plot</span>(p1)</span>
-<span id="cb14-18"><a href="#cb14-18" aria-hidden="true" tabindex="-1"></a><span class="fu">plot</span>(p2)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb12"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a><span class="co"># install.packages(c("keras","vip"))</span></span>
+<span id="cb12-2"><a href="#cb12-2" aria-hidden="true" tabindex="-1"></a><span class="co"># keras::install_keras()</span></span>
+<span id="cb12-3"><a href="#cb12-3" aria-hidden="true" tabindex="-1"></a><span class="co"># use_python("~/miniforge3/bin/python") # make sure you use the correct python and tensorflow version</span></span>
+<span id="cb12-4"><a href="#cb12-4" aria-hidden="true" tabindex="-1"></a><span class="co"># use_condaenv("tf_env")</span></span>
+<span id="cb12-5"><a href="#cb12-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb12-6"><a href="#cb12-6" aria-hidden="true" tabindex="-1"></a>nn_out <span class="ot">&lt;-</span> <span class="fu">find_uncertainty_source_neuronet</span>(</span>
+<span id="cb12-7"><a href="#cb12-7" aria-hidden="true" tabindex="-1"></a>  <span class="at">res    =</span> res,</span>
+<span id="cb12-8"><a href="#cb12-8" aria-hidden="true" tabindex="-1"></a>  <span class="at">focus  =</span> <span class="st">"CONT_left"</span>,</span>
+<span id="cb12-9"><a href="#cb12-9" aria-hidden="true" tabindex="-1"></a>  <span class="at">epochs =</span> <span class="dv">15</span>,</span>
+<span id="cb12-10"><a href="#cb12-10" aria-hidden="true" tabindex="-1"></a>  <span class="at">batch_size =</span> <span class="dv">256</span>,</span>
+<span id="cb12-11"><a href="#cb12-11" aria-hidden="true" tabindex="-1"></a>  <span class="at">verbose =</span> <span class="dv">0</span></span>
+<span id="cb12-12"><a href="#cb12-12" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb12-13"><a href="#cb12-13" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb12-14"><a href="#cb12-14" aria-hidden="true" tabindex="-1"></a>p1 <span class="ot">&lt;-</span> <span class="fu">plot_importance_neuronet</span>(nn_out, <span class="at">aggregate =</span> <span class="cn">TRUE</span>)</span>
+<span id="cb12-15"><a href="#cb12-15" aria-hidden="true" tabindex="-1"></a>p2 <span class="ot">&lt;-</span> <span class="fu">plot_importance_neuronet</span>(nn_out, <span class="at">aggregate =</span> <span class="cn">FALSE</span>)</span>
+<span id="cb12-16"><a href="#cb12-16" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb12-17"><a href="#cb12-17" aria-hidden="true" tabindex="-1"></a><span class="fu">plot</span>(p1)</span>
+<span id="cb12-18"><a href="#cb12-18" aria-hidden="true" tabindex="-1"></a><span class="fu">plot</span>(p2)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 </div>
 
@@ -646,7 +592,7 @@ Omitted ‘LazyData’ from DESCRIPTION
     }
       var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
       var mailtoRegex = new RegExp(/^mailto:/);
-        var filterRegex = new RegExp('/' + window.location.host + '/');
+        var filterRegex = new RegExp("https:\/\/MGanslmeier\.github\.io\/sensiverse-tutorial\/");
       var isInternal = (href) => {
           return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
       }
