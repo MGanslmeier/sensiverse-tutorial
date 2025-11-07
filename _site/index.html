@@ -112,15 +112,11 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 
 <meta property="og:title" content="Left Parties and Women’s Political Representation: A Specification-Sensitivity Analysis with sensiverse – Left-Wing Parliaments and Women’s Political Representation">
 <meta property="og:description" content="">
-<meta property="og:image" content="https://mganslmeier.github.io/sensiverse/index_files/figure-html/signshares-1.png">
+<meta property="og:image" content="index_files/figure-html/signshares-1.png">
 <meta property="og:site_name" content="Left-Wing Parliaments and  Women’s Political Representation">
-<meta property="og:image:height" content="960">
-<meta property="og:image:width" content="1344">
 <meta name="twitter:title" content="Left Parties and Women’s Political Representation: A Specification-Sensitivity Analysis with sensiverse – Left-Wing Parliaments and Women’s Political Representation">
 <meta name="twitter:description" content="">
-<meta name="twitter:image" content="https://mganslmeier.github.io/sensiverse/index_files/figure-html/signshares-1.png">
-<meta name="twitter:image-height" content="960">
-<meta name="twitter:image-width" content="1344">
+<meta name="twitter:image" content="index_files/figure-html/signshares-1.png">
 <meta name="twitter:card" content="summary_large_image">
 </head>
 
@@ -209,7 +205,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <details open="" class="code-fold">
 <summary>Code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="co"># If needed:</span></span>
-<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="co"># remotes::install_github("mganslmeier/sensiverse")</span></span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a>remotes<span class="sc">::</span><span class="fu">install_github</span>(<span class="st">"mganslmeier/sensiverse"</span>)</span>
 <span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(readxl)</span>
 <span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(dplyr)</span>
@@ -218,10 +214,9 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(tidyr)</span>
 <span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(scales)</span>
 <span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(reticulate)</span>
-<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a>devtools<span class="sc">::</span><span class="fu">load_all</span>()</span>
-<span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(sensiverse)</span>
-<span id="cb1-13"><a href="#cb1-13" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-14"><a href="#cb1-14" aria-hidden="true" tabindex="-1"></a><span class="fu">theme_set</span>(<span class="fu">theme_minimal</span>(<span class="at">base_size =</span> <span class="dv">12</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(sensiverse)</span>
+<span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-13"><a href="#cb1-13" aria-hidden="true" tabindex="-1"></a><span class="fu">theme_set</span>(<span class="fu">theme_minimal</span>(<span class="at">base_size =</span> <span class="dv">12</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 </div>
 <section id="research-question-design" class="level1" data-number="1">
@@ -400,7 +395,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <div class="cell-output-display">
 <div data-pagedtable="false">
   <script data-pagedtable-source="" type="application/json">
-{"columns":[{"label":["sig_sign"],"name":[1],"type":["chr"],"align":["left"]},{"label":["freq"],"name":[2],"type":["int"],"align":["right"]},{"label":["freq_total"],"name":[3],"type":["int"],"align":["right"]},{"label":["share"],"name":[4],"type":["dbl"],"align":["right"]},{"label":["perc"],"name":[5],"type":["dbl"],"align":["right"]}],"data":[{"1":"not significant","2":"2483","3":"5000","4":"0.4966","5":"0.0000"},{"1":"significant negative","2":"218","3":"5000","4":"0.0436","5":"-0.0436"},{"1":"significant positive","2":"2299","3":"5000","4":"0.4598","5":"0.4598"}],"options":{"columns":{"min":{},"max":[10]},"rows":{"min":[10],"max":[10]},"pages":{}}}
+{"columns":[{"label":["sig_sign"],"name":[1],"type":["chr"],"align":["left"]},{"label":["freq"],"name":[2],"type":["int"],"align":["right"]},{"label":["freq_total"],"name":[3],"type":["int"],"align":["right"]},{"label":["share"],"name":[4],"type":["dbl"],"align":["right"]},{"label":["perc"],"name":[5],"type":["dbl"],"align":["right"]}],"data":[{"1":"not significant","2":"2502","3":"5000","4":"0.5004","5":"0.0000"},{"1":"significant negative","2":"212","3":"5000","4":"0.0424","5":"-0.0424"},{"1":"significant positive","2":"2286","3":"5000","4":"0.4572","5":"0.4572"}],"options":{"columns":{"min":{},"max":[10]},"rows":{"min":[10],"max":[10]},"pages":{}}}
   </script>
 </div>
 </div>
@@ -595,7 +590,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
     }
       var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
       var mailtoRegex = new RegExp(/^mailto:/);
-        var filterRegex = new RegExp("https:\/\/mganslmeier\.github\.io\/sensiverse\/");
+        var filterRegex = new RegExp('/' + window.location.host + '/');
       var isInternal = (href) => {
           return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
       }

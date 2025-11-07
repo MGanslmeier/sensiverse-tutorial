@@ -13,7 +13,7 @@ fontsize: 11pt
 
 ```{r setup, message=FALSE, warning=FALSE}
 # If needed:
-# remotes::install_github("mganslmeier/sensiverse")
+remotes::install_github("mganslmeier/sensiverse")
 
 library(readxl)
 library(dplyr)
@@ -22,7 +22,6 @@ library(stringr)
 library(tidyr)
 library(scales)
 library(reticulate)
-devtools::load_all()
 library(sensiverse)
 
 theme_set(theme_minimal(base_size = 12))
