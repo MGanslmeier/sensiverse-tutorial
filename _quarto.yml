@@ -1,0 +1,26 @@
+project:
+  type: website
+  output-dir: _site
+
+website:
+  title: "Left-Wing Parliaments and  Women’s Political Representation"
+  navbar:
+    left:
+      - text: "Home"
+        href: index.html
+  page-navigation: true
+  repo-url: https://github.com/MGanslmeier/sensiverse
+  repo-actions: [issue, source]
+  open-graph: true
+  twitter-card: true
+
+format:
+  html:
+    theme: cosmo
+    toc: true
+    toc-depth: 3
+    number-sections: true
+    code-fold: show
+    smooth-scroll: true
+    df-print: paged
+    standalone: true
